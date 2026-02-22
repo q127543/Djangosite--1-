@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ settlement.name }} - Галерея{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Фотогалерея {{ settlement.name }}</h1>
+    </div>
+</div>
+
+<section class="gallery-section">
+    <div class="container">
+        <div class="gallery__grid">
+            {% for image in images %}
+            <div class="gallery__item" onclick="openModal('{{ image.image.url }}', '{{ image.title }}')">
+                <img src="{{ image.image.url }}" alt="{{ image.title }}">
+                {% if image.title %}
+                <div class="gallery__caption">{{ image.title }}</div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p class="no-images">Фотографии пока не добавлены</p>
+            {% endfor %}
+        </div>
+        
+        <!-- Пагинация -->
+        {% if images.has_other_pages %}
+        <div class="pagination">
+            {% if images.has_previous %}
+            <a href="?page={{ images.previous_page_number }}" class="pagination__prev">← Предыдущая</a>
+            {% endif %}
+            
+            <span class="pagination__current">Страница {{ images.number }} из {{ images.paginator.num_pages }}</span>
+            
+            {% if images.has_next %}
+            <a href="?page={{ images.next_page_number }}" class="pagination__next">Следующая →</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Модальное окно для просмотра фото (как в примере React) -->
+<div id="imageModal" class="modal">
+    <span class="modal__close" onclick="closeModal()">&times;</span>
+    <img class="modal__content" id="modalImage">
+    <div id="modalCaption" class="modal__caption"></div>
+</div>
+
+<script>
+function openModal(src, caption) {
+    document.getElementById('modalImage').src = src;
+    document.getElementById('modalCaption').innerHTML = caption;
+    document.getElementById('imageModal').style.display = "block";
+}
+
+function closeModal() {
+    document.getElementById('imageModal').style.display = "none";
+}
+</script>
+{% endblock %}

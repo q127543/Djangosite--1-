@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ settlement.name }} - Документы{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Документы {{ settlement.name }}</h1>
+    </div>
+</div>
+
+<section class="documents-section">
+    <div class="container">
+        <!-- Общедоступные документы -->
+        <div class="documents-group">
+            <h2 class="group-title">Общая информация</h2>
+            {% if guest_docs %}
+            <ul class="documents-list">
+                {% for doc in guest_docs %}
+                <li class="document-item">
+                    <a href="{{ doc.file.url }}" target="_blank" class="document-link">
+                        <span class="document-icon">📄</span>
+                        <span class="document-title">{{ doc.title }}</span>
+                        <span class="document-date">{{ doc.uploaded_at|date:"d.m.Y" }}</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="no-docs">Нет общедоступных документов</p>
+            {% endif %}
+        </div>
+        
+        <!-- Документы для жителей -->
+        {% if user.is_authenticated %}
+        <div class="documents-group restricted">
+            <h2 class="group-title">Документы для жителей</h2>
+            {% if resident_docs %}
+            <ul class="documents-list">
+                {% for doc in resident_docs %}
+                <li class="document-item">
+                    <a href="{{ doc.file.url }}" target="_blank" class="document-link">
+                        <span class="document-icon">🔒</span>
+                        <span class="document-title">{{ doc.title }}</span>
+                        <span class="document-date">{{ doc.uploaded_at|date:"d.m.Y" }}</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="no-docs">Нет документов для жителей</p>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="auth-message">
+            <p>Для доступа к документам для жителей необходимо <a href="{% url 'login' %}">войти</a>.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

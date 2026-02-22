@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ settlement.name }} - Участок №{{ parcel.parcel_number }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Участок №{{ parcel.parcel_number }}</h1>
+        <p class="page-subtitle">{{ settlement.name }}</p>
+    </div>
+</div>
+
+<section class="parcel-detail">
+    <div class="container">
+        <div class="parcel-detail__grid">
+            <div class="parcel-detail__gallery">
+                {% if images %}
+                <div class="gallery-main">
+                    <img src="{{ images.first.image.url }}" alt="Участок {{ parcel.parcel_number }}" id="main-image">
+                </div>
+                {% if images.count > 1 %}
+                <div class="gallery-thumbnails">
+                    {% for image in images %}
+                    <img src="{{ image.image.url }}" alt="Фото {{ forloop.counter }}" onclick="document.getElementById('main-image').src=this.src">
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% else %}
+                <div class="no-image">
+                    <img src="{% static 'images/no-image-large.jpg' %}" alt="Нет фото">
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="parcel-detail__info">
+                <div class="info-card">
+                    <div class="info-status status-{{ parcel.status }}">
+                        {{ parcel.get_status_display }}
+                    </div>
+                    
+                    <div class="info-price">
+                        {% if parcel.price %}
+                        <span class="price-value">{{ parcel.price|floatformat:0 }} ₽</span>
+                        {% else %}
+                        <span class="price-na">Цена по запросу</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="info-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Площадь:</span>
+                            <span class="detail-value">{{ parcel.area }} соток</span>
+                        </div>
+                        {% if parcel.latitude and parcel.longitude %}
+                        <div class="detail-item">
+                            <span class="detail-label">Координаты:</span>
+                            <span class="detail-value">{{ parcel.latitude }}, {{ parcel.longitude }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    {% if parcel.description %}
+                    <div class="info-description">
+                        <h3>Описание</h3>
+                        <p>{{ parcel.description|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="info-actions">
+                        <a href="{% url 'contacts' settlement.slug %}" class="btn btn-primary">Связаться по поводу участка</a>
+                        <a href="{% url 'parcel_list' settlement.slug %}" class="btn btn-outline">Вернуться к списку</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

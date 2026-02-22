@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ settlement.name }} - главная{% endblock %}
+
+{% block content %}
+<!-- ГЕРОЙ (главный баннер) -->
+<section class="hero" style="background-image: url('{{ settlement.main_image.url }}')">
+    <div class="hero__overlay">
+        <div class="container">
+            <div class="hero__content">
+                <h1 class="hero__title">{{ settlement.name|upper }}</h1>
+                <p class="hero__subtitle">{{ settlement.short_description|default:"Газ, асфальт, богатая инфраструктура. Посёлок готов к строительству." }}</p>
+                <div class="hero__stats">
+                    <div class="stat-item">
+                        <span class="stat-number">{{ settlement.parcels.count|default:"0" }}</span>
+                        <span class="stat-label">участков</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">охрана</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">коммуникации</span>
+                    </div>
+                </div>
+                <div class="hero__buttons">
+                    <a href="{% url 'parcel_list' settlement.slug %}" class="btn btn-primary">ВЫБРАТЬ УЧАСТОК</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ПРЕИМУЩЕСТВА -->
+<section class="advantages section">
+    <div class="container">
+        <h2 class="section-title">ПОЧЕМУ ВЫБИРАЮТ НАС</h2>
+        <div class="advantages__grid">
+            <div class="advantage-card">
+                <div class="advantage__icon">🏠</div>
+                <h3>Все коммуникации</h3>
+                <p>Газ, свет, вода, канализация - всё подведено к участкам</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage__icon">🌳</div>
+                <h3>Чистая экология</h3>
+                <p>Лес рядом, чистый воздух, живописные места</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage__icon">🔒</div>
+                <h3>Безопасность</h3>
+                <p>Охраняемая территория, видеонаблюдение 24/7</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage__icon">⚡</div>
+                <h3>Готовые участки</h3>
+                <p>Межевание проведено, документы готовы</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- О ПОСЕЛКЕ -->
+<section class="about section">
+    <div class="container">
+        <div class="about__grid">
+            <div class="about__content">
+                <h2 class="section-title">О ПОСЕЛКЕ {{ settlement.name|upper }}</h2>
+                <p class="about__text">{{ settlement.full_description|default:"Поселок расположен в живописном месте с развитой инфраструктурой. Удобная транспортная доступность, круглогодичный подъезд." }}</p>
+                
+                <div class="about__features">
+                    <div class="feature-item">
+                        <span class="feature-icon">🚗</span>
+                        <div class="feature-text">85 км от МКАД</div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🌲</span>
+                        <div class="feature-text">Сосновый лес</div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🏪</span>
+                        <div class="feature-text">Магазины рядом</div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🚌</span>
+                        <div class="feature-text">Общественный транспорт</div>
+                    </div>
+                </div>
+                
+                <a href="{% url 'about' settlement.slug %}" class="btn btn-outline">ПОДРОБНЕЕ О ПОСЕЛКЕ</a>
+            </div>
+            <div class="about__image">
+                <img src="{% static 'images/ecology.jpg' %}" alt="{{ settlement.name }}">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ИНФРАСТРУКТУРА -->
+<section class="infrastructure section">
+    <div class="container">
+        <h2 class="section-title center">ИНФРАСТРУКТУРА</h2>
+        <div class="infrastructure__grid">
+            <div class="infrastructure__features">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-text">Электричество 15 кВт</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔥</div>
+                    <div class="feature-text">Магистральный газ</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💧</div>
+                    <div class="feature-text">Центральный водопровод</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🛣️</div>
+                    <div class="feature-text">Асфальтированные дороги</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📡</div>
+                    <div class="feature-text">Интернет и ТВ</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔦</div>
+                    <div class="feature-text">Уличное освещение</div>
+                </div>
+            </div>
+            
+            <div class="infrastructure__stats">
+                <div class="infrastructure-stat">
+                    <span class="stat-number">{{ settlement.parcels.count|default:"0" }}</span>
+                    <span class="stat-label">участков</span>
+                </div>
+                <div class="infrastructure-stat">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">охрана</span>
+                </div>
+                <div class="infrastructure-stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">коммуникации</span>
+                </div>
+                <div class="infrastructure-stat">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">минут до магазина</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- УЧАСТКИ (превью) -->
+<section class="featured-parcels section">
+    <div class="container">
+        <h2 class="section-title">УЧАСТКИ В ПРОДАЖЕ</h2>
+        <div class="parcels__grid">
+            {% for parcel in featured_parcels %}
+            <div class="parcel-card">
+                <div class="parcel-card__images">
+                    {% if parcel.images.first %}
+                    <img src="{{ parcel.images.first.image.url }}" alt="Участок {{ parcel.parcel_number }}">
+                    {% else %}
+                    <img src="{% static 'images/no-image.jpg' %}" alt="Нет фото">
+                    {% endif %}
+                    <span class="parcel-card__status status-{{ parcel.status }}">{{ parcel.get_status_display }}</span>
+                </div>
+                <div class="parcel-card__content">
+                    <h3 class="parcel-card__title">Участок №{{ parcel.parcel_number }}</h3>
+                    <p class="parcel-card__area">Площадь: {{ parcel.area }} соток</p>
+                    <p class="parcel-card__price">
+                        {% if parcel.price %}
+                            {{ parcel.price|floatformat:0 }} ₽
+                        {% else %}
+                            Цена по запросу
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'parcel_detail' settlement.slug parcel.id %}" class="btn btn-outline">Подробнее</a>
+                </div>
+            </div>
+            {% empty %}
+            <p class="no-parcels">Нет участков</p>
+            {% endfor %}
+        </div>
+        <div class="section-footer">
+            <a href="{% url 'parcel_list' settlement.slug %}" class="btn btn-primary">СМОТРЕТЬ ВСЕ УЧАСТКИ</a>
+        </div>
+    </div>
+</section>
+
+<!-- ГАЛЕРЕЯ (превью) -->
+<section class="featured-gallery section">
+    <div class="container">
+        <h2 class="section-title">ФОТОГАЛЕРЕЯ</h2>
+        <div class="gallery__grid">
+            {% for image in gallery_preview %}
+            <div class="gallery__item" onclick="openModal('{{ image.image.url }}', '{{ image.title }}')">
+                <img src="{{ image.image.url }}" alt="{{ image.title }}">
+            </div>
+            {% empty %}
+            <p class="no-images">Фотографии пока не добавлены</p>
+            {% endfor %}
+        </div>
+        <div class="section-footer">
+            <a href="{% url 'gallery_list' settlement.slug %}" class="btn btn-primary">ВСЯ ГАЛЕРЕЯ</a>
+        </div>
+    </div>
+</section>
+
+<!-- НОВОСТИ (превью) -->
+<section class="featured-news section">
+    <div class="container">
+        <h2 class="section-title">НОВОСТИ И ОБЪЯВЛЕНИЯ</h2>
+        <div class="news__preview">
+            {% for item in latest_news %}
+            <article class="news-preview-item">
+                <div class="news-preview__date">{{ item.created_at|date:"d E Y" }}</div>
+                <h3 class="news-preview__title">{{ item.title }}</h3>
+                <p class="news-preview__excerpt">{{ item.content|truncatewords:30 }}</p>
+                <a href="{% url 'news_detail' settlement.slug item.id %}" class="news-preview__link">Читать →</a>
+            </article>
+            {% empty %}
+            <p class="no-news">Пока нет новостей</p>
+            {% endfor %}
+        </div>
+        <div class="section-footer">
+            <a href="{% url 'news_list' settlement.slug %}" class="btn btn-primary">ВСЕ НОВОСТИ</a>
+        </div>
+    </div>
+</section>
+
+<!-- Модальное окно для галереи -->
+<div id="imageModal" class="modal">
+    <span class="modal__close" onclick="closeModal()">&times;</span>
+    <img class="modal__content" id="modalImage">
+    <div id="modalCaption" class="modal__caption"></div>
+</div>
+{% endblock %}

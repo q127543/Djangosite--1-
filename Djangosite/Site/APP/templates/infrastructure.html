@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ settlement.name }} - Инфраструктура{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Инфраструктура {{ settlement.name }}</h1>
+    </div>
+</div>
+
+<section class="infrastructure-page section">
+    <div class="container">
+        <div class="infrastructure__features-full">
+            <div class="feature-block">
+                <h2 class="section-title">Коммуникации</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Электричество</h3>
+                        <p>Мощность до 15 кВт на участок. Все сети проложены, установлены столбы освещения.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔥</div>
+                        <h3>Газ</h3>
+                        <p>Магистральный газ проведен к границам участков.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💧</div>
+                        <h3>Водоснабжение</h3>
+                        <p>Центральный водопровод с собственной скважиной. Вода соответствует СанПиН.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚽</div>
+                        <h3>Канализация</h3>
+                        <p>Центральная канализация или возможность установки септика.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-block">
+                <h2 class="section-title">Дороги и транспорт</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🛣️</div>
+                        <h3>Дороги</h3>
+                        <p>Все дороги внутри поселка асфальтированы. Круглогодичный подъезд.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚌</div>
+                        <h3>Транспорт</h3>
+                        <p>Автобус до метро "Медведково" с 6:00 до 23:00. Остановка в 500 м.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-block">
+                <h2 class="section-title">Безопасность</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Охрана</h3>
+                        <p>КПП с охраной 24/7, видеонаблюдение по периметру.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📹</div>
+                        <h3>Видеонаблюдение</h3>
+                        <p>20 камер по территории, запись хранится 30 дней.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-block">
+                <h2 class="section-title">Социальная инфраструктура</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🏪</div>
+                        <h3>Магазины</h3>
+                        <p>Продуктовый магазин на территории поселка, крупные ТЦ в 10 км.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏥</div>
+                        <h3>Медицина</h3>
+                        <p>ФАП в соседнем селе, скорая помощь приезжает за 15 минут.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎓</div>
+                        <h3>Школа и сад</h3>
+                        <p>Школа и детский сад в 3 км, школьный автобус.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚽</div>
+                        <h3>Спорт</h3>
+                        <p>Спортивная площадка, волейбольная и баскетбольная площадки.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

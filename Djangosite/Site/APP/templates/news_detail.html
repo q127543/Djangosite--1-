@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ settlement.name }} - {{ news.title }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">{{ news.title }}</h1>
+        <p class="page-date">{{ news.created_at|date:"d E Y" }}</p>
+    </div>
+</div>
+
+<section class="news-detail">
+    <div class="container">
+        <article class="news-full">
+            {% if news.image %}
+            <div class="news-full__image">
+                <img src="{{ news.image.url }}" alt="{{ news.title }}">
+            </div>
+            {% endif %}
+            
+            <div class="news-full__content">
+                {{ news.content|linebreaks }}
+            </div>
+        </article>
+
+        <!-- Навигация между новостями -->
+        <div class="news-navigation">
+            {% if prev_news %}
+            <a href="{% url 'news_detail' settlement.slug prev_news.id %}" class="news-nav__prev">
+                ← {{ prev_news.title|truncatechars:50 }}
+            </a>
+            {% endif %}
+            
+            {% if next_news %}
+            <a href="{% url 'news_detail' settlement.slug next_news.id %}" class="news-nav__next">
+                {{ next_news.title|truncatechars:50 }} →
+            </a>
+            {% endif %}
+        </div>
+        
+        <div class="back-link">
+            <a href="{% url 'news_list' settlement.slug %}">← Все новости</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

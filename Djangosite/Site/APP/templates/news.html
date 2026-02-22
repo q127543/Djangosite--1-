@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ settlement.name }} - Новости{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Новости поселка {{ settlement.name }}</h1>
+    </div>
+</div>
+
+<section class="news-section">
+    <div class="container">
+        <div class="news__list">
+            {% for item in news %}
+            <article class="news-item">
+                {% if item.image %}
+                <div class="news-item__image">
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                </div>
+                {% endif %}
+                <div class="news-item__content">
+                    <h2 class="news-item__title">{{ item.title }}</h2>
+                    <p class="news-item__date">{{ item.created_at|date:"d E Y" }}</p>
+                    <p class="news-item__excerpt">{{ item.content|truncatewords:50 }}</p>
+                    <a href="{% url 'news_detail' settlement.slug item.id %}" class="news-item__link">Читать полностью →</a>
+                </div>
+            </article>
+            {% empty %}
+            <p class="no-news">Пока нет новостей</p>
+            {% endfor %}
+        </div>
+
+        <!-- Пагинация -->
+        {% if news.has_other_pages %}
+        <div class="pagination">
+            {% if news.has_previous %}
+            <a href="?page={{ news.previous_page_number }}" class="pagination__prev">← Предыдущая</a>
+            {% endif %}
+            
+            <span class="pagination__current">Страница {{ news.number }} из {{ news.paginator.num_pages }}</span>
+            
+            {% if news.has_next %}
+            <a href="?page={{ news.next_page_number }}" class="pagination__next">Следующая →</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

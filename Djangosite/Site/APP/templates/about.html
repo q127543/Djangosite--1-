@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ settlement.name }} - О поселке{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">О поселке {{ settlement.name }}</h1>
+    </div>
+</div>
+
+<section class="about-page section">
+    <div class="container">
+        <div class="about-page__grid">
+            <div class="about-page__content">
+                <h2 class="section-title">Общая информация</h2>
+                <p>{{ settlement.full_description|linebreaks }}</p>
+                
+                <h3>Инфраструктура</h3>
+                <p>{{ settlement.infrastructure|linebreaks }}</p>
+                
+                <h3>Документы поселка</h3>
+                <div class="documents-links">
+                    {% if settlement.charter %}
+                    <a href="{{ settlement.charter.url }}" target="_blank" class="doc-link">📄 Устав поселка</a>
+                    {% endif %}
+                    {% if settlement.regulations %}
+                    <a href="{{ settlement.regulations.url }}" target="_blank" class="doc-link">📄 Положения</a>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="about-page__sidebar">
+                <div class="info-card">
+                    <h4>Правление</h4>
+                    <p>Председатель: Иванов И.И.</p>
+                    <p>Телефон: {{ settlement.phone }}</p>
+                    <p>Email: {{ settlement.email }}</p>
+                    <p>Часы приема: сб 10:00-14:00</p>
+                </div>
+                
+                <div class="info-card">
+                    <h4>Реквизиты</h4>
+                    <p>ИНН: 1234567890</p>
+                    <p>ОГРН: 1234567890123</p>
+                    <p>Расчетный счет: 40702810123450000123</p>
+                    <p>Банк: Сбербанк</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

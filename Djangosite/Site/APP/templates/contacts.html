@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ settlement.name }} - Контакты{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Контакты {{ settlement.name }}</h1>
+    </div>
+</div>
+
+<section class="contacts-section">
+    <div class="container">
+        <div class="contacts-grid">
+            <div class="contacts-info">
+                <div class="contact-card">
+                    <h3>Адрес</h3>
+                    <p>{{ settlement.address|default:"Не указан" }}</p>
+                </div>
+                
+                <div class="contact-card">
+                    <h3>Телефон</h3>
+                    <p><a href="tel:{{ settlement.phone }}">{{ settlement.phone|default:"Не указан" }}</a></p>
+                </div>
+                
+                <div class="contact-card">
+                    <h3>Email</h3>
+                    <p><a href="mailto:{{ settlement.email }}">{{ settlement.email|default:"Не указан" }}</a></p>
+                </div>
+                
+                <div class="contact-card">
+                    <h3>Правление</h3>
+                    <p>Председатель: Иванов И.И.</p>
+                    <p>Часы приема: сб 10:00-14:00</p>
+                </div>
+            </div>
+            
+            <div class="contacts-map">
+                <h3>Как проехать</h3>
+                {% if settlement.map_link %}
+                <div class="map-container">
+                    {{ settlement.map_link|safe }}
+                </div>
+                {% else %}
+                <div class="map-placeholder">
+                    <p>Карта будет добавлена позже</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="contact-form">
+            <h3>Напишите нам</h3>
+            <form method="post" action="{% url 'contacts' settlement.slug %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Ваш Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" placeholder="Ваше сообщение" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Отправить</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
